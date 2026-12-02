@@ -1,6 +1,6 @@
 # Bank KYC MCP Lab — a production-style MCP reference setup
 
-![Smoke test](https://github.com/<your-github-username>/bank-kyc-mcp-lab/actions/workflows/smoke-test.yml/badge.svg)
+![Smoke test](https://github.com/krishnakumar-ai-pm/bank-kyc-mcp-lab/actions/workflows/smoke-test.yml/badge.svg)
 
 A working model of how a retail bank could let AI agents use internal systems safely through the **Model Context Protocol (MCP)**: a remote MCP server, OAuth 2.1-style access tokens, an MCP gateway with tool-level authorisation, a programmatic MCP client, and a LangChain agent with human-in-the-loop approval. All data is **fictional**.
 
