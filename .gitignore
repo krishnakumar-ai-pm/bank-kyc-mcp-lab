@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and generated keys - NEVER commit these
+.env
+keys/*.pem
+
+# Runtime logs (may contain user/tool data)
+logs/*.jsonl
