@@ -1,0 +1,22 @@
+name: Smoke test
+
+on: [push, pull_request]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install core dependencies
+        run: pip install "mcp[cli]>=1.20,<2" fastapi uvicorn httpx pyjwt cryptography
+      - name: Start services
+        run: |
+          python bank_api.py & sleep 2
+          python auth_server.py & sleep 2
+          python kyc_mcp_server.py & sleep 3
+          python mcp_gateway.py & sleep 3
+      - name: Run smoke test
+        run: python tests/smoke_test.py
